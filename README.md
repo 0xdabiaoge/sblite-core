@@ -6,7 +6,7 @@ The source code in this repository comes from [SagerNet/sing-box](https://github
 
 This repository is **not** an official SagerNet/sing-box release. It is not affiliated with, endorsed by, or associated with the upstream project. Per the upstream license, this derivative work does not use “sing-box” as its product name and does not imply official association.
 
-The current Biao-Box version is **1.0.0**. This is the fork’s product version, not the upstream sing-box version; `biao-box version` prints `Biao-Box version 1.0.0`. The code is still based on official sing-box **v1.14.7**. The Go module path remains `github.com/sagernet/sing-box` so existing import paths and the `cmd/sing-box` entrypoint still build. The product name, `version` output, and release assets use **Biao-Box** / `biao-box`. The GitHub repository name is still `sblite-core`.
+The current Biao-Box version is **1.0.1**. This is the fork’s product version, not the upstream sing-box version; `biao-box version` prints `Biao-Box version 1.0.1`. The code is still based on official sing-box **v1.14.7**. Version 1.0.1 aligns REALITY client key extraction with current Xray: the ClientHello keeps the chrome fingerprint’s X25519MLKEM768 share, and the REALITY auth key is derived from the standalone X25519 share, falling back to the X25519 half of the hybrid share. The Go module path remains `github.com/sagernet/sing-box` so existing import paths and the `cmd/sing-box` entrypoint still build. The product name, `version` output, and release assets use **Biao-Box** / `biao-box`. The GitHub repository name is still `sblite-core`.
 
 ## Fork changes
 
@@ -53,7 +53,7 @@ The XHTTP wire protocol follows Xray-core's `transport/internet/splithttp` (Mozi
 
 - Upstream repository: https://github.com/SagerNet/sing-box
 - Baseline tag: `v1.14.7` (`36c518d82febfc36a2ce65ab5557ab14948e9afa`)
-- Biao-Box version / tag: `1.0.0` / `v1.0.0`
+- Biao-Box version / tag: `1.0.1` / `v1.0.1`
 - Go version: 1.26.0 (builds on this tree have also been compiled with Go 1.27)
 
 ## Build
@@ -64,7 +64,7 @@ Use the same default tags as official Linux releases of sing-box, including `wit
 TAGS=$(cat release/DEFAULT_BUILD_TAGS_OTHERS)
 LDFLAGS=$(cat release/LDFLAGS)
 GOTOOLCHAIN=local go build -trimpath \
-  -ldflags "-X 'github.com/sagernet/sing-box/constant.Version=1.0.0' ${LDFLAGS} -s -w -buildid=" \
+  -ldflags "-X 'github.com/sagernet/sing-box/constant.Version=1.0.1' ${LDFLAGS} -s -w -buildid=" \
   -tags "$TAGS" -o biao-box ./cmd/sing-box
 ./biao-box version
 ./biao-box generate reality-keypair
