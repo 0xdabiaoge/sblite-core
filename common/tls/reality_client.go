@@ -172,9 +172,15 @@ func (e *RealityClientConfig) ClientHandshake(ctx context.Context, conn net.Conn
 	if keyShareKeys == nil {
 		return nil, E.New("nil KeyShareKeys")
 	}
+	// Xray derives the REALITY auth key from the standalone X25519 share
+	// when present, otherwise from the X25519 half of X25519MLKEM768.
+	// Chrome fingerprints usually send both; some only send the hybrid share.
 	ecdheKey := keyShareKeys.Ecdhe
 	if ecdheKey == nil {
-		return nil, E.New("nil ecdheKey")
+		ecdheKey = keyShareKeys.MlkemEcdhe
+	}
+	if ecdheKey == nil {
+		return nil, E.New("current fingerprint does not provide an X25519 key share; REALITY handshake cannot establish")
 	}
 	authKey, err := ecdheKey.ECDH(publicKey)
 	if err != nil {
